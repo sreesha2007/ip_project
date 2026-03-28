@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Skill Assessment Test</title>
+
+<style>
+
+body{
+font-family:'Segoe UI',sans-serif;
+background:linear-gradient(135deg,#667eea,#764ba2);
+margin:0;
+padding:0;
+}
+
+.container{
+width:800px;
+margin:40px auto;
+background:white;
+padding:30px;
+border-radius:10px;
+box-shadow:0 10px 25px rgba(0,0,0,0.2);
+}
+
+h2{
+text-align:center;
+margin-bottom:25px;
+}
+
+.section{
+margin-top:20px;
+padding:20px;
+background:#f4f6ff;
+border-left:6px solid #667eea;
+border-radius:6px;
+}
+
+.question{
+margin-bottom:15px;
+}
+
+button{
+width:100%;
+padding:12px;
+background:#667eea;
+border:none;
+color:white;
+font-size:16px;
+border-radius:6px;
+cursor:pointer;
+}
+
+button:hover{
+background:#434190;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>Technical Skill Assessment</h2>
+
+<form>
+
+<div class="section">
+<h3>Python</h3>
+
+<div class="question">
+1. What is the output of print(2+3)?
+<br>
+<input type="radio" name="py1" value="wrong">4
+<input type="radio" name="py1" value="correct">5
+<input type="radio" name="py1" value="correct">6
+</div>
+
+<div class="question">
+2. Which keyword defines a function?
+<br>
+<input type="radio" name="py2" value="wrong">function
+<input type="radio" name="py2" value="correct">def
+<input type="radio" name="py2" value="wrong">fun
+</div>
+
+<div class="question">
+3. Which data type stores multiple values?
+<br>
+<input type="radio" name="py3" value="correct">List
+<input type="radio" name="py3" value="wrong">Integer
+<input type="radio" name="py3" value="wrong">Float
+</div>
+
+<div class="question">
+4. Python is a:
+<br>
+<input type="radio" name="py4" value="correct">Interpreted Language
+<input type="radio" name="py4" value="wrong">Compiled Language
+<input type="radio" name="py4" value="wrong">Markup Language
+</div>
+
+</div>
+
+<div class="section">
+<h3>Java</h3>
+
+<div class="question">
+1. Java is a:
+<br>
+<input type="radio" name="java1" value="correct">Object Oriented Language
+<input type="radio" name="java1" value="wrong">Markup Language
+<input type="radio" name="java1" value="wrong">Database
+</div>
+
+<div class="question">
+2. Which keyword creates an object?
+<br>
+<input type="radio" name="java2" value="wrong">create
+<input type="radio" name="java2" value="correct">new
+<input type="radio" name="java2" value="wrong">object
+</div>
+
+<div class="question">
+3. Java programs run on:
+<br>
+<input type="radio" name="java3" value="correct">JVM
+<input type="radio" name="java3" value="wrong">CPU
+<input type="radio" name="java3" value="wrong">RAM
+</div>
+
+<div class="question">
+4. Which concept allows code reuse?
+<br>
+<input type="radio" name="java4" value="correct">Inheritance
+<input type="radio" name="java4" value="wrong">Loop
+<input type="radio" name="java4" value="wrong">Array
+</div>
+
+</div>
+
+<div class="section">
+<h3>Data Structures</h3>
+
+<div class="question">
+1. Which structure follows LIFO?
+<br>
+<input type="radio" name="ds1" value="correct">Stack
+<input type="radio" name="ds1" value="wrong">Queue
+<input type="radio" name="ds1" value="wrong">Array
+</div>
+
+<div class="question">
+2. Which structure follows FIFO?
+<br>
+<input type="radio" name="ds2" value="correct">Queue
+<input type="radio" name="ds2" value="wrong">Stack
+<input type="radio" name="ds2" value="wrong">Tree
+</div>
+
+<div class="question">
+3. Binary search works on:
+<br>
+<input type="radio" name="ds3" value="correct">Sorted Data
+<input type="radio" name="ds3" value="wrong">Unsorted Data
+<input type="radio" name="ds3" value="wrong">Graph
+</div>
+
+<div class="question">
+4. Linked list stores data in:
+<br>
+<input type="radio" name="ds4" value="correct">Nodes
+<input type="radio" name="ds4" value="wrong">Tables
+<input type="radio" name="ds4" value="wrong">Blocks
+</div>
+
+</div>
+
+<div class="section">
+<h3>DBMS</h3>
+
+<div class="question">
+1. SQL stands for:
+<br>
+<input type="radio" name="db1" value="correct">Structured Query Language
+<input type="radio" name="db1" value="wrong">Simple Query Language
+<input type="radio" name="db1" value="wrong">System Query Language
+</div>
+
+<div class="question">
+2. Which command retrieves data?
+<br>
+<input type="radio" name="db2" value="correct">SELECT
+<input type="radio" name="db2" value="wrong">INSERT
+<input type="radio" name="db2" value="wrong">DELETE
+</div>
+
+<div class="question">
+3. Primary key is used to:
+<br>
+<input type="radio" name="db3" value="correct">Uniquely identify records
+<input type="radio" name="db3" value="wrong">Delete records
+<input type="radio" name="db3" value="wrong">Store data
+</div>
+
+<div class="question">
+4. Database stores data in:
+<br>
+<input type="radio" name="db4" value="correct">Tables
+<input type="radio" name="db4" value="wrong">Arrays
+<input type="radio" name="db4" value="wrong">Files
+</div>
+
+</div>
+
+<br>
+
+<button type="button" onclick="calculateScore()">Submit Assessment</button>
+<h3 id="result"></h3>
+
+</form>
+
+</div>
+<script>
+
+function calculateScore(){
+
+	let score = 0;
+
+	let answers = document.querySelectorAll('input[value="correct"]:checked');
+
+	score = answers.length;
+
+	let message = "";
+
+	if(score >= 13){
+	message = "Excellent performance! 🎉";
+	}
+	else if(score >= 9){
+	message = "Good job! 👍";
+	}
+	else if(score >= 5){
+	message = "Average performance. Keep practicing.";
+	}
+	else{
+	message = "You need improvement.";
+	}
+
+	document.getElementById("result").innerHTML =
+	"Your Score: " + score + "/16 <br>" + message;
+
+	}
+</script>
+
+</body>
+</html>
